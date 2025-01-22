@@ -1,4 +1,3 @@
-# 🧰 Troubleshooting
 Here are some commonly encountered scenarios and how to solve them.
 
 ### Cannot connect to client. Players receive a popup saying `Unable to connect to server.`
