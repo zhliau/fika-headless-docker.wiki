@@ -1,6 +1,6 @@
 Here are some commonly encountered scenarios and how to solve them.
 
-### Cannot connect to client. Players receive a popup saying `Unable to connect to server.`
+### Cannot connect to dedicated client raid. When hosting, players receive a popup saying `Unable to connect to server.`
 This indicates a connectivity issue. Make sure you have everything completed in this checklist
 - The container is running with a **Docker port forward rule** forwarding 25565 UDP to the container.
 - If you are connecting via port forwarding, port 25565 is forwarded from your router to the machine hosting this docker container.
