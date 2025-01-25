@@ -5,7 +5,7 @@
 >
 > This image will **not** run on ARM hosts.
 
-### Prerequisites
+## Prerequisites
 - An SPT backend server running somewhere reachable by your docker host. Best if running on the same host.
   - You can use my other docker image for running SPT server + Fika: [fika-spt-server-docker](https://github.com/zhliau/fika-spt-server-docker)
 - A host with a CPU capable of running EFT+SPT Client (**the actual game itself**). This will be a disaster running on something underpowered like a Pi since the headless client will host the raid and run all of the AI and raid logic.
