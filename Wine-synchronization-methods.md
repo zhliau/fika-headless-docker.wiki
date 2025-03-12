@@ -1,4 +1,3 @@
-## Wine Synchronization Methods
 This image supports enabling esync, fsync, and ntsync alternative synchronization methods with Wine. These methods can potentially improve performance in the dedicated client.
 To enable them, set one of either `NTSYNC`, `FSYNC`, or `ESYNC` environment variables to `true`. If none of these env vars are set, this image will fall back to the default wineserver based sync.
 ### `NTSYNC`
