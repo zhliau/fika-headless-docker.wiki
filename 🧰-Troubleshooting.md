@@ -1,5 +1,14 @@
 Here are some commonly encountered scenarios and how to solve them.
 
+- [Cannot connect to dedicated client raid](#cannot-connect-to-dedicated-client-raid-when-hosting-players-receive-a-popup-saying-unable-to-connect-to-server)
+- [Container immediately exits](#container-immediately-exits)
+- [Stuck right after BepInEx preloader finished](#stuck-right-after-bepinex-preloader-finished)
+- [Crash with assertion in virtual.c](#crash-with-assertion-in-virtualc)
+- [Container stalls at wine: RLIMIT_NICE <= 20](#container-stalls-at-wine-rlimit_nice-is-20)
+- [My container memory usage keeps going up until I run out of memory](#my-container-memory-usage-keeps-going-up-until-i-run-out-of-memory)
+- [Server output shows `cannot read properties of undefined (reading info)`](#server-output-shows-cannot-read-properties-of-undefined-reading-info)
+- [I'm using esync but my client crashes](#im-using-esync-but-my-client-crashes)
+
 ### Cannot connect to dedicated client raid. When hosting, players receive a popup saying `Unable to connect to server.`
 This indicates a connectivity issue. Make sure you have everything completed in this checklist
 - The container is running with a **Docker port forward rule** forwarding 25565 UDP to the container.
