@@ -1,5 +1,6 @@
 Here are some commonly encountered scenarios and how to solve them.
 
+- [Error loading SPTCustomPlugin](#error-loading-sptcustomplugin)
 - [Cannot connect to dedicated client raid](#cannot-connect-to-dedicated-client-raid-when-hosting-players-receive-a-popup-saying-unable-to-connect-to-server)
 - [Container immediately exits](#container-immediately-exits)
 - [Stuck right after BepInEx preloader finished](#stuck-right-after-bepinex-preloader-finished)
@@ -8,6 +9,17 @@ Here are some commonly encountered scenarios and how to solve them.
 - [My container memory usage keeps going up until I run out of memory](#my-container-memory-usage-keeps-going-up-until-i-run-out-of-memory)
 - [Server output shows `cannot read properties of undefined (reading info)`](#server-output-shows-cannot-read-properties-of-undefined-reading-info)
 - [I'm using esync but my client crashes](#im-using-esync-but-my-client-crashes)
+
+### Error loading SPTCustomPlugin
+```
+dedi  | [Info   :RequestHandler] [REQUEST]: /singleplayer/bosstypes
+dedi  | [Error  :SPT.Custom] A PATCH IN SPTCustomPlugin FAILED. SUBSEQUENT PATCHES HAVE NOT LOADED
+dedi  | [Error  :SPT.Custom] SPTCustomPlugin: System.TypeInitializationException: The type initializer for 'SPT.Custom.Patches.CustomAiPatch' threw an exception. ---> System.AggregateException: One or more errors occurred. (Array cannot be null.
+dedi  | Parameter name: bytes) ---> System.ArgumentNullException: Array cannot be null.
+```
+If you see something like the above error, this means the first request the client attempted to make to the SPT Server failed. This is most commonly due to a wrongly configured `SERVER_URL` value.
+- Do not set `SERVER_URL` to 127.0.0.1/localhost. The loopback is not what you'd expect in the context of the container.
+- If you are running the SPT server from the same docker-compose file, set `SERVER_URL` to the exact name of the SPT server service.
 
 ### Cannot connect to dedicated client raid. When hosting, players receive a popup saying `Unable to connect to server.`
 This indicates a connectivity issue. Make sure you have everything completed in this checklist
