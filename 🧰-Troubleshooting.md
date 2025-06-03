@@ -17,9 +17,11 @@ dedi  | [Error  :SPT.Custom] A PATCH IN SPTCustomPlugin FAILED. SUBSEQUENT PATCH
 dedi  | [Error  :SPT.Custom] SPTCustomPlugin: System.TypeInitializationException: The type initializer for 'SPT.Custom.Patches.CustomAiPatch' threw an exception. ---> System.AggregateException: One or more errors occurred. (Array cannot be null.
 dedi  | Parameter name: bytes) ---> System.ArgumentNullException: Array cannot be null.
 ```
-If you see something like the above error, this means the first request the client attempted to make to the SPT Server failed. This is most commonly due to a wrongly configured `SERVER_URL` value.
+If you see something like the above error, this means the first request the client attempted to make to the SPT Server failed. This is most commonly due to a wrongly configured `SERVER_URL` value. This value needs to be set to an IP or hostname that can be reached from within the container.
 - Do not set `SERVER_URL` to 127.0.0.1/localhost. The loopback is not what you'd expect in the context of the container.
+- Similarly, setting this to your server's local IP may not work, since the container may not have access to the docker host's network stack.
 - If you are running the SPT server from the same docker-compose file, set `SERVER_URL` to the exact name of the SPT server service.
+- If your SPT server is running on a different machine than the headless container, you can try setting this value to the public facing IP/hostname of the server host
 
 ### Cannot connect to dedicated client raid. When hosting, players receive a popup saying `Unable to connect to server.`
 This indicates a connectivity issue. Make sure you have everything completed in this checklist
